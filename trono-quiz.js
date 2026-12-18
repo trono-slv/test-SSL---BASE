@@ -56,6 +56,7 @@
       '<div class="tq-logo" aria-hidden="true">ST</div>' +
       '<div class="tq-author"><b>Dott. Salvatore Trono</b><span></span></div>' +
       '<div class="tq-area"></div>' +
+      '<button class="tq-home hidden" id="bTopHome" type="button">🏠 Home</button>' +
     '</div></header>' +
     '<main class="tq-main">' +
 
@@ -69,13 +70,14 @@
         '</div>' +
         '<ul class="tq-how">' +
           '<li>Le domande sono estratte a caso: ogni prova è diversa.</li>' +
-          '<li>Dopo ogni risposta vedi subito se è giusta e perché.</li>' +
-          '<li>Alla fine trovi il punteggio e il riepilogo degli errori.</li>' +
+          '<li>Tocca la risposta: vedi subito se è giusta e dopo un secondo passi alla domanda successiva.</li>' +
+          '<li>Alla fine trovi il punteggio e il riepilogo degli errori con le spiegazioni.</li>' +
         '</ul>' +
         '<div class="tq-legal" role="note"><strong>⚖️ Avviso legale — Riproduzione vietata</strong><p id="legal"></p></div>' +
         '<div class="tq-note" id="note"></div>' +
         '<label class="tq-accept"><input type="checkbox" id="accept"> <span>Ho letto l\'avviso legale e mi impegno a usare il test solo per la mia formazione personale.</span></label>' +
         '<button class="tq-btn" id="bStart" disabled>Inizia il test</button>' +
+        '<a class="tq-btn ghost tq-mt hidden" id="bTeoria">📖 Studia la teoria</a>' +
       '</div></section>' +
 
       /* Quiz */
@@ -85,8 +87,7 @@
         '<div class="tq-progress"><i id="prog"></i></div>' +
         '<p class="tq-q" id="qText"></p>' +
         '<div class="tq-opts" id="opts"></div>' +
-        '<div id="fb" class="tq-fb hidden" aria-live="polite"></div>' +
-        '<button class="tq-btn tq-next hidden" id="bNext"></button>' +
+        '<div id="fb" class="tq-fb tq-fb-mini hidden" aria-live="polite"></div>' +
       '</div></section>' +
 
       /* Risultati */
@@ -107,7 +108,11 @@
       '</section>' +
     '</main>' +
     '<footer class="tq-foot">© ' + anno + ' <b>Dott. Salvatore Trono</b> — Tutti i diritti riservati.<br>' +
-    'Riproduzione, diffusione e uso vietati senza autorizzazione scritta dell\'autore (L. 633/1941).</footer>';
+    'Riproduzione, diffusione e uso vietati senza autorizzazione scritta dell\'autore (L. 633/1941).</footer>' +
+    '<div class="tq-modal hidden" id="modal" role="dialog" aria-modal="true"><div class="tq-modal-box">' +
+      '<h2>Interrompere il test?</h2><p class="tq-sub">Le risposte date finora andranno perse.</p>' +
+      '<div class="tq-btns"><button class="tq-btn ghost" id="mNo">Continua il test</button><button class="tq-btn" id="mYes">Sì, torna alla Home</button></div>' +
+    '</div></div>';
 
   $(".tq-author span").textContent = C.qualifica || "Formatore";
   $(".tq-area").textContent = C.etichettaArea || "";
@@ -118,15 +123,25 @@
   $("#cS").textContent = SOGLIA + "%";
   $("#legal").textContent = AVVISO;
   if (C.nota) $("#note").textContent = C.nota; else $("#note").remove();
+  if (C.teoria) { var bt = $("#bTeoria"); bt.href = C.teoria; bt.classList.remove("hidden"); }
+  var ATTESA = C.attesa || 1000; /* ms prima di passare alla domanda successiva */
+  var passo = null;
 
   /* ---------- Stato ---------- */
   var domande = [], i = 0, risposte = [], fine = 0, tick = null, attivo = false, inizio = 0, scaduto = false;
 
   $("#accept").addEventListener("change", function () { $("#bStart").disabled = !this.checked; });
   $("#bStart").addEventListener("click", avvia);
-  $("#bNext").addEventListener("click", avanti);
+  $("#bTopHome").addEventListener("click", function () {
+    if (attivo) $("#modal").classList.remove("hidden"); else vaiHome();
+  });
+  $("#mNo").addEventListener("click", function () { $("#modal").classList.add("hidden"); });
+  $("#mYes").addEventListener("click", function () { $("#modal").classList.add("hidden"); vaiHome(); });
+  function vaiHome() {
+    attivo = false; clearInterval(tick); clearTimeout(passo); mostra("sStart");
+  }
   $("#bAgain").addEventListener("click", avvia);
-  $("#bHome").addEventListener("click", function () { mostra("sStart"); });
+  $("#bHome").addEventListener("click", vaiHome);
   $("#fKo").addEventListener("click", function () { filtro(true); });
   $("#fAll").addEventListener("click", function () { filtro(false); });
 
@@ -140,12 +155,12 @@
     var idx = LETTERE.indexOf(k);
     if (idx < 0 && k >= "1" && k <= "6") idx = +k - 1;
     var bottoni = document.querySelectorAll("#opts .tq-opt");
-    if (idx >= 0 && idx < bottoni.length && !bottoni[idx].disabled) { bottoni[idx].click(); return; }
-    if ((e.key === "Enter" || e.key === "ArrowRight") && !$("#bNext").classList.contains("hidden")) { e.preventDefault(); avanti(); }
+    if (idx >= 0 && idx < bottoni.length && !bottoni[idx].disabled) bottoni[idx].click();
   });
 
   function mostra(id) {
     ["sStart", "sQuiz", "sRes"].forEach(function (s) { $("#" + s).classList.toggle("hidden", s !== id); });
+    $("#bTopHome").classList.toggle("hidden", id === "sStart");
     window.scrollTo(0, 0);
   }
 
@@ -156,7 +171,7 @@
     });
     i = 0; risposte = []; scaduto = false; attivo = true;
     inizio = Date.now(); fine = inizio + MINUTI * 60000;
-    clearInterval(tick); tick = setInterval(aggiornaTimer, 500); aggiornaTimer();
+    clearInterval(tick); clearTimeout(passo); tick = setInterval(aggiornaTimer, 500); aggiornaTimer();
     mostra("sQuiz"); disegna();
   }
 
@@ -182,8 +197,7 @@
       b.addEventListener("click", function () { scegli(k); });
       box.appendChild(b);
     });
-    $("#fb").className = "tq-fb hidden";
-    $("#bNext").classList.add("hidden");
+    $("#fb").className = "tq-fb tq-fb-mini hidden";
   }
 
   function scegli(k) {
@@ -199,26 +213,20 @@
     });
     var ok = k === giusta;
     var fb = $("#fb");
-    fb.className = "tq-fb " + (ok ? "ok" : "ko");
-    fb.innerHTML = "";
-    fb.appendChild(el("b", "", ok ? "✓ Risposta corretta" : "✗ Risposta errata — la giusta è la " + LETTERE[giusta]));
-    if (q.s) fb.appendChild(el("span", "", q.s));
-    if (q.rif) { fb.appendChild(document.createElement("br")); fb.appendChild(el("span", "tq-ref", "📘 " + q.rif)); }
-    var nx = $("#bNext");
-    nx.textContent = i < N - 1 ? "Domanda successiva →" : "Vedi il risultato";
-    nx.classList.remove("hidden");
+    fb.className = "tq-fb tq-fb-mini " + (ok ? "ok" : "ko");
+    fb.textContent = ok ? "✓ Corretta" : "✗ Errata — la giusta è la " + LETTERE[giusta];
     $("#prog").style.width = ((i + 1) / N * 100) + "%";
-    if (window.matchMedia("(max-width: 719px)").matches) nx.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    passo = setTimeout(avanti, ATTESA);
   }
 
   function avanti() {
-    if (risposte[i] == null) return;
+    if (!attivo || risposte[i] == null) return;
     if (i < N - 1) { i++; disegna(); window.scrollTo(0, 0); } else termina();
   }
 
   function termina() {
     if (!attivo) return;
-    attivo = false; clearInterval(tick);
+    attivo = false; clearInterval(tick); clearTimeout(passo);
     var usato = Math.min((Date.now() - inizio) / 1000, MINUTI * 60);
     var giuste = 0;
     var lista = $("#review"); lista.innerHTML = "";

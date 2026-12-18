@@ -10,6 +10,7 @@ window.QUIZ = {
   numeroDomande: 15,
   minuti: 30,
   soglia: 60,
+  teoria: "teoria.html",
   nota: "Test didattico di autovalutazione: non sostituisce la formazione obbligatoria né la verifica finale del corso.",
   domande: [
     /* ---------- Definizioni (art. 2) ---------- */

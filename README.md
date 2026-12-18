@@ -8,8 +8,11 @@ Test di autovalutazione sulla formazione generale dei lavoratori (D.Lgs. 81/2008
 
 - 67 domande in archivio, 15 estratte a caso a ogni prova
 - 30 minuti di tempo, soglia di superamento 60%
-- Spiegazione e riferimento normativo dopo ogni risposta
-- Riepilogo finale degli errori
+- Spiegazione e riferimento normativo per ogni domanda
+- Riepilogo finale degli errori con le spiegazioni
+- Avanzamento automatico dopo ogni risposta
+
+📖 **Teoria:** https://trono-slv.github.io/test-SSL---BASE/teoria.html (9 capitoli)
 
 ---
 
