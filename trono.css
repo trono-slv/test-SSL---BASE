@@ -197,6 +197,19 @@ h2 { font-size: 1.2rem; margin: 0 0 10px; }
 }
 .tq-filter button.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 
+/* ---------- Collegamenti nella schermata iniziale ---------- */
+.tq-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 18px; }
+.tq-links-tit { grid-column: 1 / -1; margin: 0; font-size: 15px; color: var(--ink-2); }
+.tq-link {
+  display: flex; gap: 12px; align-items: center; text-decoration: none; color: var(--ink);
+  border: 1.5px solid var(--line); border-radius: var(--radius-s); padding: 12px 14px; min-height: 64px;
+}
+.tq-link:hover { border-color: var(--accent); }
+.tq-link-ico { font-size: 1.5rem; flex: none; }
+.tq-link b { display: block; line-height: 1.25; font-size: 15px; }
+.tq-link small { color: var(--ink-3); font-size: 13px; }
+@media (max-width: 600px) { .tq-links { grid-template-columns: 1fr; } }
+
 /* ---------- Tasto Home, modale, varie ---------- */
 .tq-home {
   flex: none; min-height: 40px; padding: 8px 14px; border-radius: 10px;
@@ -221,6 +234,8 @@ a.tq-btn { text-decoration: none; }
 .tt-tools .tq-btn { min-height: 46px; font-size: .95rem; padding: 8px 10px; }
 .tt-area-tit { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
 .tt-ico { font-size: 1.4rem; }
+.tt-area-desc { margin: -6px 0 6px; color: var(--ink-2); font-size: 15px; }
+.tt-body h3 .tt-h-ico { margin-right: 6px; }
 .tt-area-cnt { margin-left: auto; font-size: 13px; color: var(--ink-3); font-weight: 600; }
 .tt-scheda { border: 1.5px solid var(--line); border-radius: var(--radius-s); margin-top: 10px; background: var(--card); }
 .tt-scheda[open] { border-color: var(--accent); }

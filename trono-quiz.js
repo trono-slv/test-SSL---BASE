@@ -73,6 +73,7 @@
           '<li>Tocca la risposta: vedi subito se è giusta e dopo un secondo passi alla domanda successiva.</li>' +
           '<li>Alla fine trovi il punteggio e il riepilogo degli errori con le spiegazioni.</li>' +
         '</ul>' +
+        '<div class="tq-links" id="links"></div>' +
         '<div class="tq-legal" role="note"><strong>⚖️ Avviso legale — Riproduzione vietata</strong><p id="legal"></p></div>' +
         '<div class="tq-note" id="note"></div>' +
         '<label class="tq-accept"><input type="checkbox" id="accept"> <span>Ho letto l\'avviso legale e mi impegno a usare il test solo per la mia formazione personale.</span></label>' +
@@ -124,6 +125,16 @@
   $("#legal").textContent = AVVISO;
   if (C.nota) $("#note").textContent = C.nota; else $("#note").remove();
   if (C.teoria) { var bt = $("#bTeoria"); bt.href = C.teoria; bt.classList.remove("hidden"); }
+  if (C.collegamenti && C.collegamenti.length) {
+    var lk = $("#links");
+    lk.appendChild(el("p", "tq-links-tit", "💡 Prima di iniziare ti consiglio di consultare:"));
+    C.collegamenti.forEach(function (c) {
+      var a = el("a", "tq-link"); a.href = c.url;
+      a.appendChild(el("span", "tq-link-ico", c.icona || "🔗"));
+      var t = el("span", ""); t.appendChild(el("b", "", c.titolo)); t.appendChild(el("small", "", c.testo || ""));
+      a.appendChild(t); lk.appendChild(a);
+    });
+  } else $("#links").remove();
   var ATTESA = C.attesa || 1000; /* ms prima di passare alla domanda successiva */
   var passo = null;
 

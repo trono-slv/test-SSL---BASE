@@ -28,13 +28,14 @@
   document.title = "Teoria — " + T.titolo + " | Dott. Salvatore Trono";
   var anno = new Date().getFullYear();
   var test = T.test || "index.html";
+  var home = T.home || test;
 
   document.body.innerHTML =
     '<header class="tq-top"><div class="tq-top-in">' +
       '<div class="tq-logo" aria-hidden="true">ST</div>' +
       '<div class="tq-author"><b>Dott. Salvatore Trono</b><span></span></div>' +
       '<div class="tq-area"></div>' +
-      '<a class="tq-home" href="' + test + '">🏠 Home</a>' +
+      '<a class="tq-home" href="' + home + '">🏠 Home</a>' +
     '</div></header>' +
     '<main class="tq-main">' +
       '<div class="tq-card">' +
@@ -70,6 +71,7 @@
     h.appendChild(el("span", "", a.titolo));
     h.appendChild(el("small", "tt-area-cnt"));
     sez.appendChild(h);
+    if (a.descrizione) sez.appendChild(el("p", "tt-area-desc", a.descrizione));
     a.schede.forEach(function (s, is) {
       var id = ia + "-" + is;
       var d = el("details", "tt-scheda");
