@@ -12,7 +12,7 @@ Test di autovalutazione sulla formazione generale dei lavoratori (D.Lgs. 81/2008
 - Riepilogo finale degli errori con le spiegazioni
 - Avanzamento automatico dopo ogni risposta
 
-📖 **Teoria:** https://trono-slv.github.io/test-SSL---BASE/teoria.html (9 capitoli)
+📖 **Teoria:** https://trono-slv.github.io/test-SSL---BASE/teoria.html (9 schede da studiare)
 
 ---
 

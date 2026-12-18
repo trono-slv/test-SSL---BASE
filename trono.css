@@ -214,34 +214,49 @@ a.tq-btn { text-decoration: none; }
 .tq-modal-box { background: var(--card); border-radius: var(--radius); padding: 22px; max-width: 440px; width: 100%; box-shadow: var(--shadow); }
 .tq-modal-box .tq-btns { margin-top: 8px; }
 
-/* ---------- Teoria ---------- */
-.tt-toc { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-.tt-toc a {
-  display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink);
-  border: 1.5px solid var(--line); border-radius: var(--radius-s); padding: 14px 16px; min-height: 64px; background: var(--card);
+/* ---------- Teoria a schede ---------- */
+.tt-kicker { font-size: 13px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .6px; margin: 0 0 4px; }
+.tt-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 12px; }
+.tt-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.tt-tools .tq-btn { min-height: 46px; font-size: .95rem; padding: 8px 10px; }
+.tt-area-tit { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+.tt-ico { font-size: 1.4rem; }
+.tt-area-cnt { margin-left: auto; font-size: 13px; color: var(--ink-3); font-weight: 600; }
+.tt-scheda { border: 1.5px solid var(--line); border-radius: var(--radius-s); margin-top: 10px; background: var(--card); }
+.tt-scheda[open] { border-color: var(--accent); }
+.tt-scheda.done { border-left: 5px solid var(--ok); }
+.tt-scheda summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; min-height: 62px;
 }
-.tt-toc a:hover { border-color: var(--accent); }
+.tt-scheda summary::-webkit-details-marker { display: none; }
 .tt-num {
-  flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
+  flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
   background: var(--accent-soft); color: var(--accent); font-weight: 800;
 }
-.tt-toc .done .tt-num { background: var(--ok); color: #fff; }
-.tt-toc b { display: block; line-height: 1.25; }
-.tt-toc small { color: var(--ink-3); }
-.tt-prog { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; font-size: 14px; color: var(--ink-2); }
-.tt-prog .tq-progress { flex: 1; margin: 0; }
-.tt-body h2 { font-size: 1.15rem; margin: 22px 0 8px; color: var(--accent); }
-.tt-body p { margin: 0 0 12px; }
-.tt-body ul { margin: 0 0 12px; padding-left: 22px; }
+.tt-scheda.done .tt-num { background: var(--ok); color: #fff; }
+.tt-sum-tx { flex: 1; min-width: 0; }
+.tt-sum-tx b { display: block; line-height: 1.25; }
+.tt-sum-tx small { color: var(--ink-3); font-size: 13.5px; }
+.tt-chev { color: var(--ink-3); transition: transform .2s; display: inline-block; }
+.tt-scheda[open] .tt-chev { transform: rotate(180deg); }
+.tt-body { padding: 2px 16px 16px; border-top: 1px solid var(--line); user-select: none; -webkit-user-select: none; }
+.tt-body h2, .tt-body h3 { font-size: 1.07rem; margin: 18px 0 6px; color: var(--accent); }
+.tt-body p { margin: 10px 0; }
+.tt-body ul { margin: 0 0 10px; padding-left: 22px; }
 .tt-body li { margin: 4px 0; }
-.tt-box { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: var(--radius-s); padding: 14px 16px; margin: 18px 0 4px; }
+.tt-box { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: var(--radius-s); padding: 12px 16px; margin: 16px 0 4px; }
 .tt-box b { display: block; margin-bottom: 4px; }
 .tt-box ul { margin: 0; }
-.tt-kicker { font-size: 13px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .6px; margin: 0 0 4px; }
-.tt-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
-.tt-nav .tq-btn { font-size: 1rem; }
-.tt-nav .tq-btn[aria-disabled="true"] { visibility: hidden; }
-.tt-body { user-select: none; -webkit-user-select: none; }
+.tt-studia { margin-top: 14px; }
+.tt-end { text-align: center; }
+.tt-end p { margin: 0 0 12px; font-weight: 600; }
+@media (max-width: 420px) { .tt-tools { grid-template-columns: 1fr 1fr; } .tt-tools #bStampa { grid-column: span 2; } }
+@media print {
+  .tt-tools, .tt-studia, .tt-end, .tq-progress, .tt-stats { display: none !important; }
+  .tt-scheda { break-inside: avoid; border: 1px solid #ccc; }
+  .tt-body { user-select: text; }
+}
 
 /* ---------- Piè di pagina ---------- */
 .tq-foot { text-align: center; font-size: 13px; color: var(--ink-3); padding: 18px 16px 26px; }
