@@ -12,6 +12,7 @@
   "use strict";
   var T = window.TEORIA;
   if (!T) return;
+  var AUTORE = T.autore || "Dott. Salvatore Trono";
   var aree = T.aree || [{ titolo: "Argomenti", icona: "📘", schede: T.capitoli || [] }];
   var $ = function (s, r) { return (r || document).querySelector(s); };
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
@@ -25,7 +26,7 @@
   aree.forEach(function (a) { totale += a.schede.length; });
 
   document.body.setAttribute("data-area", T.area || "sicurezza");
-  document.title = "Teoria — " + T.titolo + " | Dott. Salvatore Trono";
+  document.title = "Teoria — " + T.titolo + " | " + AUTORE;
   var anno = new Date().getFullYear();
   var test = T.test || "index.html";
   var home = T.home || test;
@@ -33,7 +34,7 @@
   document.body.innerHTML =
     '<header class="tq-top"><div class="tq-top-in">' +
       '<div class="tq-logo" aria-hidden="true">ST</div>' +
-      '<div class="tq-author"><b>Dott. Salvatore Trono</b><span></span></div>' +
+      '<div class="tq-author"><b>' + AUTORE + '</b><span></span></div>' +
       '<div class="tq-area"></div>' +
       '<a class="tq-home" href="' + home + '">🏠 Home</a>' +
     '</div></header>' +
@@ -55,7 +56,7 @@
       '<div id="aree"></div>' +
       '<div class="tq-card tt-end"><p id="fineTxt"></p><a class="tq-btn" href="' + test + '">✍️ Vai al test</a></div>' +
     '</main>' +
-    '<footer class="tq-foot">© ' + anno + ' <b>Dott. Salvatore Trono</b> — Tutti i diritti riservati.<br>' +
+    '<footer class="tq-foot">© ' + anno + ' <b>' + AUTORE + '</b> — Tutti i diritti riservati.<br>' +
     'Riproduzione, diffusione e uso vietati senza autorizzazione scritta dell\'autore (L. 633/1941).</footer>';
 
   $(".tq-author span").textContent = T.qualifica || "Formatore";
